@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dinner Bill Splitter</title>
+  <style>
+    body {
+      background-color: lightblue;
+      text-align: center;
+      font-family: Arial;
+    }
+
+    h1 {
+      color: navy;
+    }
+
+    h2 {
+      color: green;
+    }
+
+    label {
+      font-size: 18px;
+      color: navy;
+    }
+
+    input {
+      font-size: 16px;
+      padding: 5px;
+      margin: 5px;
+    }
+
+    button {
+      background-color: navy;
+      color: white;
+      padding: 10px;
+      margin: 10px;
+      font-size: 16px;
+    }
+
+    #per-person-cost {
+      color: green;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Dinner Bill Splitter</h1>
+
+  <label>Total Bill Amount ($)</label>
+  <br>
+  <input type="number" id="total-bill" placeholder="0.00">
+
+  <br><br>
+
+  <label>Number of People</label>
+  <br>
+  <input type="number" id="party-size" placeholder="Number of people...">
+
+  <br><br>
+
+  <button onclick="calculateSplits()">Calculate Splits</button>
+
+  <h2 id="per-person-cost"></h2>
+
+  <script>
+    function calculateSplits() {
+
+      // Step 1: Grab the values the user typed into both input boxes
+      var billValue = document.getElementById("total-bill").value;
+      var partyValue = document.getElementById("party-size").value;
+
+      // Step 2: Convert the values from text strings into real numbers
+      var billAsNumber = Number(billValue);
+      var partyAsNumber = Number(partyValue);
+
+      // Step 3: Divide the bill by the number of people
+      var rawCostPerPerson = billAsNumber / partyAsNumber;
+
+      // Step 4: Round the answer to 2 decimal places so it looks like money
+      var finalAmount = rawCostPerPerson.toFixed(2);
+
+      // Step 5: Print the result to the h2 element on the page
+      document.getElementById("per-person-cost").textContent = "Each person owes: $" + finalAmount;
+
+    }
+  </script>
+
+</body>
+</html>
